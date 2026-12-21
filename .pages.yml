@@ -9,12 +9,6 @@ media:
     output: /bilder/uploads/annonser
     extensions: [jpg, jpeg, png, webp]
     rename: safe
-  - name: bilder
-    label: Övriga bilder
-    input: src/bilder/uploads
-    output: /bilder/uploads
-    extensions: [jpg, jpeg, png, webp, svg]
-    rename: safe
 
 content:
   # Sidorna (src/sidor) och startsidan (src/_data/startsida.json) redigeras inte i CMS:et,
@@ -79,10 +73,12 @@ content:
       - { name: tagline, label: Undertext i loggan, type: string }
       - { name: description, label: Beskrivning för sökmotorer, type: text, required: true }
       - { name: url, label: Webbadress (https://…), type: string, required: true }
-      - { name: logo, label: Logga (valfri), type: image, options: { media: bilder } }
-      - { name: ogImage, label: Standardbild vid delning (1200 × 630), type: image, options: { media: bilder } }
       - { name: email, label: E-post, type: string }
       - { name: phone, label: Telefon, type: string }
+      - { name: openingHours, label: Öppettider, type: string, description: "T.ex. Vardagar 07–16" }
+      - { name: area, label: Område, type: string, description: "Visas i sidfoten, t.ex. Skurup med omnejd. Skriv aldrig en gatuadress här." }
+      - { name: ogImage, label: Standardbild vid delning, type: string, hidden: true }
+      - { name: logo, label: Logga, type: string, hidden: true }
       - { name: organizationNumber, label: Organisationsnummer, type: string }
       - name: social
         label: Sociala medier
