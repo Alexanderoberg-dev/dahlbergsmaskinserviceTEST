@@ -1,0 +1,17 @@
+{
+  "title": "nytt test",
+  "date": "2026-12-21",
+  "category": "Redskap",
+  "price": "11 kr",
+  "description": "Hej detta är ett långt test Hej detta är ett långt test Hej detta är ett långt test Hej detta är ett långt testHej detta är ett långt test",
+  "images": [
+    "/bilder/uploads/annonser/med5qc2ndt3djvjd5849c.webp",
+    "/bilder/uploads/annonser/med5qc2ndn3djvjd58360-1.webp",
+    "/bilder/uploads/annonser/med5qbjzlg3djvc3ckl5n.webp",
+    "/bilder/uploads/annonser/med5qbjzlg3djvc3ckk5t.webp",
+    "/bilder/uploads/annonser/med5qc2nf83djvjd5864b.webp",
+    "/bilder/uploads/annonser/med5qc2nf23djvjd58501-1.webp",
+    "/bilder/uploads/annonser/med5qbjzgf3djvc3ckg2p.webp"
+  ],
+  "sold": false
+}
