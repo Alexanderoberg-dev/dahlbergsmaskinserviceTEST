@@ -84,7 +84,7 @@ content:
       - name: author
         label: Avsändare
         type: string
-        default: Styrelsen
+        default: Dahlbergs Maskinservice
         description: Visas under nyheten ("Med vänliga hälsningar, …").
 
   # ---------- Sidor: Markdown-filer i src/sidor, adress = filnamnet ----------
@@ -95,6 +95,11 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     exclude: [sidor.11tydata.js]
+    # Kunden kan redigera befintliga sidor men inte skapa, byta namn på eller ta bort sidor.
+    operations:
+      create: false
+      rename: false
+      delete: false
     view:
       primary: title
       fields: [title]
@@ -157,7 +162,7 @@ content:
 
   # ---------- Till salu: annonser som länkar till Blocket ----------
   - name: tillsalu
-    label: Till salu (Blocket)
+    label: Annonser
     type: file
     path: src/_data/tillsalu.json
     fields:
@@ -210,7 +215,7 @@ content:
     path: src/_data/startsida.json
     fields:
       - { name: title, label: Rubrik i webbläsarfliken, type: string, required: true }
-      - { name: description, label: Beskrivning för sökmotorer (tom = föreningens beskrivning), type: text }
+      - { name: description, label: Beskrivning för sökmotorer (tom = företagets beskrivning), type: text }
       - { name: heroEyebrow, label: Överrubrik, type: string }
       - { name: heroTitle, label: Huvudrubrik, type: string, required: true }
       - { name: heroTitleEmphasis, label: Framhävt ord i rubriken (kursivt), type: string }
@@ -245,14 +250,14 @@ content:
           - { name: title, label: Rubrik, type: string }
           - { name: text, label: Text, type: string }
           - { name: url, label: Länk, type: string }
-      - { name: aboutTitle, label: Rubrik om föreningen, type: string }
-      - { name: aboutText, label: Text om föreningen, type: text }
-      - { name: aboutImage, label: Bild om föreningen, type: image, options: { media: bilder } }
+      - { name: aboutTitle, label: Rubrik om företaget, type: string }
+      - { name: aboutText, label: Text om företaget, type: text }
+      - { name: aboutImage, label: Bild om företaget, type: image, options: { media: bilder } }
       - { name: aboutImageAlt, label: Bildbeskrivning (alt-text), type: string }
 
-  # ---------- Föreningens uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
+  # ---------- Företagets uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
   - name: site
-    label: Föreningens uppgifter
+    label: Företagets uppgifter
     type: file
     path: src/_data/site.json
     fields:
@@ -266,22 +271,6 @@ content:
       - { name: email, label: E-post, type: string }
       - { name: phone, label: Telefon, type: string }
       - { name: organizationNumber, label: Organisationsnummer, type: string }
-      - name: address
-        label: Adress
-        type: object
-        fields:
-          - { name: street, label: Gatuadress, type: string }
-          - { name: postalCode, label: Postnummer, type: string }
-          - { name: city, label: Ort, type: string }
-          - { name: country, label: Landskod, type: string, default: SE }
-      - { name: mapUrl, label: Länk för vägbeskrivning (valfri, annars Google Maps-sökning på adressen), type: string }
-      - name: map
-        label: Karta
-        type: object
-        fields:
-          - { name: show, label: Visa karta på startsidan och kontaktsidan, type: boolean, default: true }
-          - { name: query, label: Sökning i Google Maps (valfri, annars adressen), type: string, description: "T.ex. föreningens namn om den finns som plats i Google Maps." }
-          - { name: zoom, label: Zoomnivå (14 = stadsdel, 16 = kvarter, 18 = hus), type: number, default: 16 }
       - name: social
         label: Sociala medier
         type: object
@@ -295,7 +284,7 @@ content:
         fields:
           - { name: endpoint, label: Formspree-adress (https://formspree.io/f/…), type: string, description: Lämnas tom visas ingen formulär utan bara e-postadressen. }
           - { name: subject, label: Ämnesrad i mejlet, type: string }
-          - { name: recipientName, label: Mottagare (visas i texten, t.ex. styrelsen), type: string }
+          - { name: recipientName, label: Mottagare (visas i texten, t.ex. Anders), type: string }
           - { name: topics, label: Ärenden att välja mellan, type: string, list: true }
       - name: navigation
         label: Meny

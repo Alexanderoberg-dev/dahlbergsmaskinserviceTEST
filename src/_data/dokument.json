@@ -1,9 +1,9 @@
 {
-  "intro": "Här samlar vi föreningens dokument. Klicka på ett dokument för att öppna det.",
+  "intro": "Här samlar vi våra dokument. Klicka på ett dokument för att öppna det.",
   "dokument": [
     {
       "title": "Exempeldokument",
-      "description": "Byt ut mot föreningens egna dokument i Pages CMS under Dokument.",
+      "description": "Byt ut mot företagets egna dokument i Pages CMS under Dokument.",
       "category": "Stadgar och regler",
       "file": "/dokument/exempeldokument.pdf"
     },

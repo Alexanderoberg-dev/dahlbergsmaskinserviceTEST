@@ -1,9 +1,9 @@
 {
   "title": "Välkommen till vår nya hemsida",
   "date": "2026-01-01",
-  "excerpt": "Här hittar du nyheter och annan nyttig information om föreningen.",
-  "body": "<p>Hej och välkommen till vår nya hemsida. Här publicerar vi nyheter och annan information som berör föreningen.</p>\n<p>Det här är en exempelnyhet. Byt ut den eller ta bort den i Pages CMS under <strong>Nyheter</strong>.</p>",
+  "excerpt": "Här hittar du nyheter och annan nyttig information om företaget.",
+  "body": "<p>Hej och välkommen till vår nya hemsida. Här publicerar vi nyheter och annan information som berör företaget.</p>\n<p>Det här är en exempelnyhet. Byt ut den eller ta bort den i Pages CMS under <strong>Nyheter</strong>.</p>",
   "image": "",
   "imageAlt": "",
-  "author": "Styrelsen"
+  "author": "Dahlbergs Maskinservice"
 }

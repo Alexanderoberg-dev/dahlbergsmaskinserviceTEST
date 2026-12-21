@@ -1,13 +1,13 @@
 ---
 title: Integritetspolicy
-description: Så behandlar föreningen personuppgifter enligt dataskyddsförordningen (GDPR).
+description: Så behandlar företaget personuppgifter enligt dataskyddsförordningen (GDPR).
 eyebrow: Personuppgifter
 lead: Så behandlar vi dina personuppgifter.
 ---
 
 ## Personuppgiftsansvarig
 
-[Föreningens namn och organisationsnummer] är personuppgiftsansvarig för behandlingen av personuppgifter på den här webbplatsen.
+Dahlbergs Maskinservice AB (559380-5087) är personuppgiftsansvarig för behandlingen av personuppgifter på den här webbplatsen.
 
 ## Vilka uppgifter vi behandlar
 
