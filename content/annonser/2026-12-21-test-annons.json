@@ -1,0 +1,12 @@
+{
+  "title": "Test annons",
+  "date": "2026-12-21",
+  "category": "Maskiner",
+  "price": "250 000 kr",
+  "description": "Här säljs en fin traktor *TEST ANNONS* ",
+  "url": "test",
+  "images": [
+    "/bilder/uploads/annonser/julia-koblitz-spzze4tyxz0-unsplash.jpg"
+  ],
+  "sold": false
+}
