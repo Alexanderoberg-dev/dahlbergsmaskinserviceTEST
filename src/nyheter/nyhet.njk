@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: nyheter
+  size: 1
+  alias: nyhet
+  addAllPagesToCollections: true
+permalink: "/nyheter/{{ nyhet.slug }}/"
+ogType: article
+eleventyComputed:
+  title: "{{ nyhet.title }}"
+  description: "{{ nyhet.excerpt }}"
+  ogImage: "{{ nyhet.image.src if nyhet.image else '' }}"
+  ogImageAlt: "{{ nyhet.image.alt if nyhet.image else '' }}"
+---
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Brödsmulor"><a href="/">Hem</a> / <a href="/nyheter/">Nyheter</a> / {{ nyhet.title }}</nav>
+        <span class="eyebrow"><time datetime="{{ nyhet.date }}">{{ nyhet.date | datumSv }}</time></span>
+        <h1>{{ nyhet.title }}</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <article class="post post-single">
+          {%- if nyhet.image %}
+          <figure class="post-image">{% bild nyhet.image.src, nyhet.image.alt %}</figure>
+          {%- endif %}
+          {{ nyhet.body | safe }}
+          <p class="signature">Med vänliga hälsningar,<br>{{ nyhet.author }}</p>
+        </article>
+        {%- set index = pagination.pageNumber %}
+        <nav class="post-nav" aria-label="Fler nyheter">
+          {%- if index + 1 < nyheter.length %}{% set aldre = nyheter[index + 1] %}<a class="btn btn-outline" href="/nyheter/{{ aldre.slug }}/" rel="prev">← {{ aldre.title }}</a>{% else %}<span></span>{% endif %}
+          <a class="btn btn-dark" href="/nyheter/">Alla nyheter</a>
+        </nav>
+      </div>
+    </section>

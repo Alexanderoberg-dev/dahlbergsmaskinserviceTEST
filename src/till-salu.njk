@@ -1,0 +1,36 @@
+---
+title: Till salu
+description: Begagnade lantbruksmaskiner, redskap och reservdelar från Dahlbergs Maskinservice – annonserna ligger på Blocket.
+layout: layouts/sida.njk
+wide: true
+eyebrow: Annonser på Blocket
+lead: Maskiner, redskap och delar som vi säljer just nu.
+permalink: /till-salu/
+---
+{%- if tillsalu.intro %}<p class="lead-text">{{ tillsalu.intro }}</p>{% endif %}
+{%- set alla = tillsalu.annonser | tillSaluOrdning %}
+{%- if alla.length %}
+{%- set kats = alla | annonsKategorier(tillsalu.kategorier) %}
+{%- if kats.length > 1 %}
+<div class="ad-filter" role="group" aria-label="Filtrera annonser" data-ad-filter hidden>
+  <button type="button" class="chip" aria-pressed="true" data-kat="">Alla <span>{{ alla.length }}</span></button>
+  {%- for k in kats %}
+  <button type="button" class="chip" aria-pressed="false" data-kat="{{ k.namn }}">{{ k.namn }} <span>{{ k.antal }}</span></button>
+  {%- endfor %}
+</div>
+{%- endif %}
+<div class="ad-grid" data-ad-grid>
+  {%- for a in alla %}
+  {%- set nr = loop.index0 %}
+  {% include "partials/annonskort.njk" %}
+  {%- endfor %}
+</div>
+{%- set annonser = alla %}
+{% include "partials/annonsvy.njk" %}
+{%- else %}
+<p class="news-empty">Just nu har vi inget till salu. Ring gärna och fråga, det kommer in nytt ibland.</p>
+{%- endif %}
+{%- set profil = tillsalu.blocketProfil | sakerLank %}
+{%- if profil %}
+<p class="ad-more"><a class="btn btn-dark" href="{{ profil }}" target="_blank" rel="noopener nofollow">Alla våra annonser på Blocket</a></p>
+{%- endif %}

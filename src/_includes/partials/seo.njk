@@ -1,0 +1,26 @@
+{#- SEO och delning. Varje sida sätter title och description i sin front matter. -#}
+{%- set sidTitel = ((title + " – " + site.name) if (title and page.url != "/") else site.name) | enRad -%}
+{%- set sidBeskrivning = (description or site.description) | enRad -%}
+{%- set kanonisk = page.url | absolutUrl(site.url) -%}
+{%- set delningsbild = (ogImage or site.ogImage) | absolutUrl(site.url) -%}
+  <title>{{ sidTitel }}</title>
+  <meta name="description" content="{{ sidBeskrivning }}">
+  <link rel="canonical" href="{{ kanonisk }}">
+{%- if noindex %}
+  <meta name="robots" content="noindex">
+{%- endif %}
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ (title or site.name) | enRad }}">
+  <meta property="og:description" content="{{ sidBeskrivning }}">
+  <meta property="og:url" content="{{ kanonisk }}">
+  <meta property="og:image" content="{{ delningsbild }}">
+{%- if ogImageAlt %}
+  <meta property="og:image:alt" content="{{ ogImageAlt }}">
+{%- endif %}
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+{%- if ogType == "article" and nyhet %}
+  <meta property="article:published_time" content="{{ nyhet.date }}">
+{%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{ site | organisationLd | jsonLd | safe }}</script>

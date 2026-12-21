@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="{{ site.name }} – till startsidan">{% include "partials/logga.njk" %}</a>
+    <nav class="main-nav" id="main-nav" aria-label="Huvudmeny">
+      <ul>
+        {%- for lank in site.navigation %}
+        {%- set aktiv = (page.url == lank.url) or (lank.url != "/" and page.url.startsWith(lank.url)) %}
+        <li><a href="{{ lank.url }}"{% if aktiv %} aria-current="page"{% endif %}>{{ lank.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search hidden aria-label="Sök på webbplatsen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Meny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>

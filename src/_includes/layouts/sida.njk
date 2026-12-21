@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+---
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Brödsmulor"><a href="/">Hem</a> / {{ title }}</nav>
+        {%- if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}
+        <h1>{{ title }}</h1>
+        {%- if lead %}<p>{{ lead }}</p>{% endif %}
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap{% if not wide %} prose{% endif %}">
+{#- Markdown-sidor skrivs i Pages CMS och saneras. Mallar (.njk) är utvecklarens kod och saneras inte. #}
+{%- if page.inputPath.endsWith(".md") %}
+{{ content | sanera | safe }}
+{%- else %}
+{{ content | safe }}
+{%- endif %}
+      </div>
+    </section>

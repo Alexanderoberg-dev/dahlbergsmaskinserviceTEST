@@ -1,0 +1,17 @@
+{#- Karta med adress, som på BRF Glasbruksgatans startsida.
+    Styrs av site.map i src/_data/site.json: show (visa/dölj) och query (vad Google Maps ska söka på).
+    Utan query används föreningens adress. Kräver https://www.google.com i frame-src i src/_headers. -#}
+{%- set karta = site.map or {} -%}
+{%- if karta.show != false and site.address and site.address.street -%}
+{%- set adress = site.address.street + ", " + site.address.postalCode + " " + site.address.city -%}
+{%- set sok = karta.query or adress -%}
+<div class="map-block reveal">
+  <div class="map-info">
+    <span class="eyebrow">{{ kartaEyebrow or "Hitta till oss" }}</span>
+    <h2>{{ kartaRubrik or site.address.city or "Hitta hit" }}</h2>
+    <address>{{ site.name }}<br>{{ site.address.street }}<br>{{ site.address.postalCode }} {{ site.address.city }}</address>
+    <p class="map-actions"><a class="btn btn-primary" href="{{ site.mapUrl or ('https://www.google.com/maps/search/?api=1&query=' + (sok | urlencode)) }}" target="_blank" rel="noopener">Vägbeskrivning</a></p>
+  </div>
+  <div class="map-frame"><iframe src="https://www.google.com/maps?q={{ sok | urlencode }}&amp;z={{ karta.zoom or 16 }}&amp;output=embed" title="Karta över {{ adress }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div>
+{%- endif -%}

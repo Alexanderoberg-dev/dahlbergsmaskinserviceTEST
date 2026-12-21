@@ -1,0 +1,26 @@
+---
+title: Dokument
+description: Föreningens dokument – stadgar, regler, årsredovisningar och blanketter.
+layout: layouts/sida.njk
+wide: true
+eyebrow: Bra att ha
+permalink: /dokument/
+---
+{%- set grupper = dokument | dokumentGrupper -%}
+{%- if dokument.intro %}<p class="lead-text">{{ dokument.intro }}</p>{% endif %}
+{%- for grupp in grupper %}
+<section class="doc-group" aria-labelledby="dok-{{ loop.index }}">
+  <h2 id="dok-{{ loop.index }}">{{ grupp.namn }}</h2>
+  <ul class="doc-list">
+    {%- for d in grupp.dokument %}
+    <li><a class="doc" href="{{ d.fil }}" target="_blank" rel="noopener">
+      <span class="doc-icon" aria-hidden="true">{{ d.typ }}</span>
+      <span><span class="doc-title">{{ d.titel }}</span>{% if d.beskrivning %}<span class="doc-desc">{{ d.beskrivning }}</span>{% endif %}</span>
+      <span class="doc-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>{{ d.typ }}{% if d.storlek %}, {{ d.storlek }}{% endif %}</span></span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- else %}
+<p>Inga dokument just nu.</p>
+{%- endfor %}

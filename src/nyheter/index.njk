@@ -1,0 +1,30 @@
+---
+title: Nyheter
+description: Senaste nytt från föreningen.
+layout: layouts/base.njk
+permalink: /nyheter/
+---
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Brödsmulor"><a href="/">Hem</a> / Nyheter</nav>
+        <span class="eyebrow">Från föreningen</span>
+        <h1>Nyheter</h1>
+        <p>Här publicerar vi information när det händer något som berör föreningen.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="news-grid">
+          {%- for n in nyheter %}
+          <a class="news-card reveal" href="/nyheter/{{ n.slug }}/">
+            <time datetime="{{ n.date }}">{{ n.date | datumSv }}</time>
+            <h2 class="news-card-title">{{ n.title }}</h2>
+            <p>{{ n.excerpt }}</p>
+            <span class="more">Läs mer →</span>
+          </a>
+          {%- else %}
+          <p class="news-empty">Inga nyheter just nu.</p>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>

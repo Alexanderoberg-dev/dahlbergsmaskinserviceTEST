@@ -1,0 +1,92 @@
+---
+title: Kontakt
+description: Kontakta Dahlbergs Maskinservice i Skurup – telefon, e-post, adress och förfrågningsformulär.
+layout: layouts/sida.njk
+wide: true
+eyebrow: Hör av dig
+lead: Ring, mejla eller skicka en förfrågan. Vi har öppet vardagar 07–16.
+permalink: /kontakt/
+---
+{%- set cf = site.contactForm or {} -%}
+<div class="contact-grid">
+  {%- if site.email %}
+  <div class="contact-card">
+    <h2>E-post</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  </div>
+  {%- endif %}
+  {%- if site.phone %}
+  <div class="contact-card">
+    <h2>Telefon</h2>
+    <p><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></p>
+  </div>
+  {%- endif %}
+  <div class="contact-card">
+    <h2>Öppettider</h2>
+    <p>{{ site.openingHours }}</p>
+  </div>
+</div>
+
+<div class="contact-form-block" id="formular">
+  <div class="contact-form-intro">
+    <span class="eyebrow">Skriv till oss</span>
+    <h2>Skicka ett meddelande</h2>
+    <p>Fyll i formuläret så hamnar ditt meddelande direkt hos {{ cf.recipientName or "oss" }}. Vi svarar så snart vi kan.</p>
+  </div>
+  {%- if cf.endpoint %}
+  <form class="contact-form" id="contact-form" action="{{ cf.endpoint }}" method="POST" novalidate data-fallback-email="{{ site.email }}">
+    <input type="hidden" name="_subject" value="{{ cf.subject or 'Nytt meddelande från webbplatsen' }}">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+    <div class="field-row">
+      <div class="field">
+        <label for="cf-name">Namn <span aria-hidden="true">*</span></label>
+        <input id="cf-name" name="namn" type="text" autocomplete="name" required>
+        <span class="field-error" data-error-for="namn"></span>
+      </div>
+      <div class="field">
+        <label for="cf-email">E-post <span aria-hidden="true">*</span></label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        <span class="field-error" data-error-for="email"></span>
+      </div>
+    </div>
+
+    {%- if cf.topics and cf.topics.length %}
+    <div class="field">
+      <label for="cf-topic">Ärende</label>
+      <select id="cf-topic" name="arende">
+        {%- for t in cf.topics %}
+        <option>{{ t }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    {%- endif %}
+
+    <div class="field">
+      <label for="cf-message">Meddelande <span aria-hidden="true">*</span></label>
+      <textarea id="cf-message" name="message" rows="6" required></textarea>
+      <span class="field-error" data-error-for="message"></span>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="samtycke" value="Ja" required>
+      <span>Jag godkänner att {{ site.shortName }} sparar mina uppgifter för att kunna hantera mitt ärende. Läs mer i vår <a href="/integritetspolicy/">integritetspolicy</a>.</span>
+    </label>
+    <span class="field-error" data-error-for="samtycke"></span>
+
+    <div class="form-status" role="status" aria-live="polite"></div>
+
+    <button class="btn btn-dark" type="submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+      <span>Skicka meddelande</span>
+    </button>
+  </form>
+  {%- else %}
+  <div class="callout">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+    <div><p>Kontaktformuläret är inte aktiverat ännu.{% if site.email %} Mejla oss gärna på <a href="mailto:{{ site.email }}">{{ site.email }}</a> så länge.{% endif %}</p></div>
+  </div>
+  {%- endif %}
+</div>
+
+</div>

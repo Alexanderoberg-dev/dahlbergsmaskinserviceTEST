@@ -1,0 +1,44 @@
+# Kör testerna och bygger sajten vid varje push och pull request.
+# Blir något rött får du ett mejl från GitHub, och felet syns under fliken Actions.
+# Själva publiceringen sköts fortfarande av Cloudflare Pages.
+name: Test och bygge
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Installera beroenden
+        run: npm ci
+
+      - name: Tester
+        run: npm test
+
+      - name: Bygg sajten
+        run: npx @11ty/eleventy
+
+      - name: Kontrollera att viktiga sidor finns
+        run: |
+          for f in index.html 404.html sitemap.xml robots.txt sokindex.json _headers kontakt/index.html nyheter/index.html dokument/index.html; do
+            test -s "_site/$f" || { echo "::error::_site/$f saknas eller är tom"; exit 1; }
+          done
+          echo "Alla sidor byggdes."

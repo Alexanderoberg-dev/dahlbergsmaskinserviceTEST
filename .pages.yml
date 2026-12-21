@@ -1,0 +1,308 @@
+# Inställningar för Pages CMS (https://app.pagescms.org)
+# Varje gång kunden sparar blir det en commit på main, och Cloudflare Pages
+# bygger och publicerar sidan automatiskt efter någon minut.
+
+media:
+  - name: nyheter
+    label: Bilder till nyheter
+    input: src/bilder/uploads/nyheter
+    output: /bilder/uploads/nyheter
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: dokument
+    label: Dokument
+    input: src/dokument
+    output: /dokument
+    extensions: [pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods]
+    rename: safe
+  - name: annonser
+    label: Bilder till annonser
+    input: src/bilder/uploads/annonser
+    output: /bilder/uploads/annonser
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: bilder
+    label: Övriga bilder
+    input: src/bilder/uploads
+    output: /bilder/uploads
+    extensions: [jpg, jpeg, png, webp, svg]
+    rename: safe
+
+content:
+  # ---------- Nyheter: en JSON-fil per nyhet, varje nyhet får en egen sida ----------
+  - name: nyheter
+    label: Nyheter
+    type: collection
+    path: content/nyheter
+    format: json
+    # Filnamnet bestämmer nyhetens adress: 2026-03-12-varen-ar-har.json → /nyheter/varen-ar-har/
+    filename: "{date}-{primary}.json"
+    view:
+      primary: title
+      fields: [title, date]
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Rubrik
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        description: Nyheterna visas efter datum, nyast först.
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Bild (valfri)
+        type: image
+        description: Visas överst i nyheten och när nyheten delas i sociala medier. Du måste ha rätt att publicera bilden.
+        options:
+          media: nyheter
+          maxsize: 5MB
+      - name: imageAlt
+        label: Bildbeskrivning (alt-text)
+        type: string
+        description: Kort beskrivning av vad bilden visar, för den som inte kan se den. Till exempel "Gården med nya cykelställ".
+      - name: excerpt
+        label: Ingress
+        type: text
+        description: En eller två meningar som visas i nyhetslistan och i sökmotorer. Lämnas den tom används början av texten.
+      - name: body
+        label: Text
+        type: rich-text
+        required: true
+        description: Börja inte med en rubrik i största storleken, nyhetens rubrik visas redan överst.
+        options:
+          format: html
+          media: nyheter
+          maxsize: 2MB
+      - name: author
+        label: Avsändare
+        type: string
+        default: Styrelsen
+        description: Visas under nyheten ("Med vänliga hälsningar, …").
+
+  # ---------- Sidor: Markdown-filer i src/sidor, adress = filnamnet ----------
+  - name: sidor
+    label: Sidor
+    type: collection
+    path: src/sidor
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [sidor.11tydata.js]
+    view:
+      primary: title
+      fields: [title]
+    fields:
+      - name: title
+        label: Sidans rubrik
+        type: string
+        required: true
+      - name: description
+        label: Beskrivning för sökmotorer
+        type: text
+        required: true
+        description: Cirka 150 tecken. Visas i Googles sökresultat och när sidan delas.
+      - name: eyebrow
+        label: Överrubrik (valfri)
+        type: string
+      - name: lead
+        label: Ingress (valfri)
+        type: text
+      - name: body
+        label: Innehåll
+        type: rich-text
+        description: Använd rubriknivå 2 och 3, sidans rubrik visas redan överst.
+        options:
+          media: bilder
+
+  # ---------- Dokument: PDF:er m.m. på sidan /dokument/ ----------
+  - name: dokument
+    label: Dokument
+    type: file
+    path: src/_data/dokument.json
+    fields:
+      - { name: intro, label: Text överst på sidan, type: text }
+      - name: dokument
+        label: Dokument
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Namn, type: string, required: true }
+          - { name: description, label: Kort beskrivning (valfri), type: string }
+          - name: category
+            label: Kategori
+            type: select
+            required: true
+            options:
+              values: [Stadgar och regler, Årsredovisningar, Blanketter, Övrigt]
+          - name: file
+            label: Fil
+            type: file
+            required: true
+            description: PDF eller Office-fil. Ladda upp en ny eller välj en som redan finns.
+            options:
+              media: dokument
+              maxsize: 20MB
+      - name: kategorier
+        label: Kategoriernas ordning på sidan
+        type: string
+        list: true
+        hidden: true
+
+  # ---------- Till salu: annonser som länkar till Blocket ----------
+  - name: tillsalu
+    label: Till salu (Blocket)
+    type: file
+    path: src/_data/tillsalu.json
+    fields:
+      - { name: intro, label: Text överst på sidan, type: text }
+      - name: blocketProfil
+        label: Länk till er butik/profil på Blocket (valfri)
+        type: string
+        description: Visas som knappen "Alla våra annonser på Blocket" längst ner på sidan.
+      - name: kategorier
+        label: Kategoriernas ordning på sidan
+        type: string
+        list: true
+        hidden: true
+      - name: annonser
+        label: Annonser
+        type: object
+        list: true
+        description: De tre översta visas även på startsidan. Sålda annonser hamnar sist.
+        fields:
+          - { name: title, label: Rubrik, type: string, required: true }
+          - name: category
+            label: Kategori
+            type: select
+            required: true
+            description: Besökarna kan filtrera annonserna på kategori. Behövs en ny kategori? Hör av dig till Alexander.
+            options:
+              values: [Maskiner, Redskap, Reservdelar, Övrigt]
+          - { name: price, label: Pris, type: string, description: "Skriv som det ska stå, t.ex. 85 000 kr" }
+          - { name: description, label: Beskrivning, type: text, description: Visas förkortad på kortet och i sin helhet när annonsen öppnas. }
+          - name: url
+            label: Länk till annonsen på Blocket
+            type: string
+            required: true
+            description: Öppna annonsen på blocket.se och kopiera adressen från webbläsaren.
+          - name: images
+            label: Bilder
+            type: image
+            list: { max: 12 }
+            description: Lägg till en eller flera bilder (högst 12). Den första visas på kortet, alla visas när besökaren klickar på annonsen. Dra för att ändra ordning. Du måste ha rätt att publicera bilderna.
+            options:
+              media: annonser
+              maxsize: 8MB
+          - { name: imageAlt, label: Bildbeskrivning (alt-text), type: string, description: "Kort beskrivning av vad bilderna visar, t.ex. Danfoil-spruta bakifrån. Lämnas den tom används rubriken." }
+          - { name: sold, label: Såld, type: boolean, description: Visas med etiketten Såld och utan länk. Ta bort annonsen när den inte längre behövs. }
+
+  # ---------- Startsidan ----------
+  - name: startsida
+    label: Startsida
+    type: file
+    path: src/_data/startsida.json
+    fields:
+      - { name: title, label: Rubrik i webbläsarfliken, type: string, required: true }
+      - { name: description, label: Beskrivning för sökmotorer (tom = föreningens beskrivning), type: text }
+      - { name: heroEyebrow, label: Överrubrik, type: string }
+      - { name: heroTitle, label: Huvudrubrik, type: string, required: true }
+      - { name: heroTitleEmphasis, label: Framhävt ord i rubriken (kursivt), type: string }
+      - { name: heroLead, label: Ingress, type: text }
+      - { name: heroImage, label: Stor bild överst, type: image, options: { media: bilder } }
+      - { name: heroImageAlt, label: Bildbeskrivning (alt-text), type: string }
+      - name: primaryButton
+        label: Knapp 1
+        type: object
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Länk, type: string }
+      - name: secondaryButton
+        label: Knapp 2
+        type: object
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Länk, type: string }
+      - name: facts
+        label: Fakta i siffror
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: value, label: Värde, type: string }
+          - { name: label, label: Text, type: string }
+      - { name: quickLinksTitle, label: Rubrik för snabblänkar, type: string }
+      - name: quickLinks
+        label: Snabblänkar
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Rubrik, type: string }
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Länk, type: string }
+      - { name: aboutTitle, label: Rubrik om föreningen, type: string }
+      - { name: aboutText, label: Text om föreningen, type: text }
+      - { name: aboutImage, label: Bild om föreningen, type: image, options: { media: bilder } }
+      - { name: aboutImageAlt, label: Bildbeskrivning (alt-text), type: string }
+
+  # ---------- Föreningens uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
+  - name: site
+    label: Föreningens uppgifter
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: Fullständigt namn, type: string, required: true }
+      - { name: shortName, label: Kort namn (i loggan), type: string, required: true }
+      - { name: tagline, label: Undertext i loggan, type: string }
+      - { name: description, label: Beskrivning för sökmotorer, type: text, required: true }
+      - { name: url, label: Webbadress (https://…), type: string, required: true }
+      - { name: logo, label: Logga (valfri), type: image, options: { media: bilder } }
+      - { name: ogImage, label: Standardbild vid delning (1200 × 630), type: image, options: { media: bilder } }
+      - { name: email, label: E-post, type: string }
+      - { name: phone, label: Telefon, type: string }
+      - { name: organizationNumber, label: Organisationsnummer, type: string }
+      - name: address
+        label: Adress
+        type: object
+        fields:
+          - { name: street, label: Gatuadress, type: string }
+          - { name: postalCode, label: Postnummer, type: string }
+          - { name: city, label: Ort, type: string }
+          - { name: country, label: Landskod, type: string, default: SE }
+      - { name: mapUrl, label: Länk för vägbeskrivning (valfri, annars Google Maps-sökning på adressen), type: string }
+      - name: map
+        label: Karta
+        type: object
+        fields:
+          - { name: show, label: Visa karta på startsidan och kontaktsidan, type: boolean, default: true }
+          - { name: query, label: Sökning i Google Maps (valfri, annars adressen), type: string, description: "T.ex. föreningens namn om den finns som plats i Google Maps." }
+          - { name: zoom, label: Zoomnivå (14 = stadsdel, 16 = kvarter, 18 = hus), type: number, default: 16 }
+      - name: social
+        label: Sociala medier
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Namn, type: string }
+          - { name: url, label: Länk, type: string }
+      - name: contactForm
+        label: Kontaktformulär
+        type: object
+        fields:
+          - { name: endpoint, label: Formspree-adress (https://formspree.io/f/…), type: string, description: Lämnas tom visas ingen formulär utan bara e-postadressen. }
+          - { name: subject, label: Ämnesrad i mejlet, type: string }
+          - { name: recipientName, label: Mottagare (visas i texten, t.ex. styrelsen), type: string }
+          - { name: topics, label: Ärenden att välja mellan, type: string, list: true }
+      - name: navigation
+        label: Meny
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Text, type: string }
+          - { name: url, label: Länk, type: string }
+      - { name: language, label: Språkkod, type: string, hidden: true, default: sv }
+      - { name: locale, label: Locale, type: string, hidden: true, default: sv_SE }

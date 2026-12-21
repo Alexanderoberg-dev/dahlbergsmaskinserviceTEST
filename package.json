@@ -1,0 +1,26 @@
+{
+  "name": "hemsidemall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grundmall för föreningshemsidor: Eleventy, Pages CMS och Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node --test",
+    "grafik": "node scripts/grafik.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "dompurify": "^3.5.1",
+    "image-size": "^2.3.0",
+    "jsdom": "^31.3.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "wawoff2": "^2.0.1"
+  }
+}

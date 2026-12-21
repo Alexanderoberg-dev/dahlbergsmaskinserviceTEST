@@ -1,0 +1,52 @@
+{
+  "name": "Dahlbergs Maskinservice",
+  "shortName": "Dahlbergs",
+  "tagline": "Maskinservice · Skurup",
+  "description": "Service, funktionstest och reservdelar för lantbruksmaskiner i Skurup. Auktoriserad återförsäljare av Danfoil i Sverige.",
+  "url": "https://www.dahlbergsmaskinservice.se",
+  "ogImage": "/bilder/uploads/og-standard.png",
+  "email": "anders@dahlbergsmaskinservice.se",
+  "phone": "0708-86 17 38",
+  "openingHours": "Vardagar 07–16",
+  "contactForm": {
+    "subject": "Ny förfrågan från webbplatsen",
+    "recipientName": "Anders",
+    "topics": [
+      "Service eller reparation",
+      "Funktionstest av spruta",
+      "Danfoil och reservdelar",
+      "AC-service",
+      "Övrigt"
+    ],
+    "endpoint": "https://formspree.io/f/exempel"
+  },
+  "navigation": [
+    {
+      "title": "Hem",
+      "url": "/"
+    },
+    {
+      "title": "Tjänster",
+      "url": "/tjanster/"
+    },
+    {
+      "title": "Danfoil",
+      "url": "/danfoil/"
+    },
+    {
+      "title": "Till salu",
+      "url": "/till-salu/"
+    },
+    {
+      "title": "Om oss",
+      "url": "/om-oss/"
+    },
+    {
+      "title": "Kontakt",
+      "url": "/kontakt/"
+    }
+  ],
+  "language": "sv",
+  "locale": "sv_SE",
+  "area": "Skurup med omnejd"
+}

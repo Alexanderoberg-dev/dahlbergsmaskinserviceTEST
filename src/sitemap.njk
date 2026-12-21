@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for sida in collections.all %}
+{%- if not sida.data.noindex %}
+  <url>
+    <loc>{{ sida.url | absolutUrl(site.url) }}</loc>
+    {%- if sida.data.nyhet %}
+    <lastmod>{{ sida.data.nyhet.date }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

@@ -1,0 +1,70 @@
+{
+  "title": "Service och reservdelar för lantbruksmaskiner i Skurup",
+  "heroEyebrow": "Lantbruksmaskiner · Skurup",
+  "heroTitle": "Maskinservice som håller",
+  "heroTitleEmphasis": "säsongen igång",
+  "heroLead": "Service, reparation och funktionstest av lantbruksmaskiner – och auktoriserad återförsäljare av Danfoil i hela Sverige.",
+  "primaryButton": {
+    "text": "Ring 0708-86 17 38",
+    "url": "tel:0708861738"
+  },
+  "secondaryButton": {
+    "text": "Skicka en förfrågan",
+    "url": "/kontakt/#formular"
+  },
+  "facts": [
+    {
+      "value": "07–16",
+      "label": "öppet vardagar"
+    },
+    {
+      "value": "Danfoil",
+      "label": "auktoriserad återförsäljare"
+    },
+    {
+      "value": "Alla märken",
+      "label": "funktionstest av sprutor"
+    },
+    {
+      "value": "Skurup",
+      "label": "med omnejd"
+    }
+  ],
+  "servicesTitle": "Det här hjälper vi dig med",
+  "servicesLead": "En kontakt för service, test och delar – så att maskinerna är redo när det behövs.",
+  "services": [
+    {
+      "icon": "spruta",
+      "title": "Funktionstest av sprutor",
+      "text": "Godkänd funktionstest av växtskyddssprutor, oavsett märke. Boka i god tid före säsongen.",
+      "url": "/tjanster/"
+    },
+    {
+      "icon": "kugge",
+      "title": "Service och underhåll",
+      "text": "Löpande service, felsökning och reparation av lantbruksmaskiner.",
+      "url": "/tjanster/"
+    },
+    {
+      "icon": "snoflinga",
+      "title": "AC-service",
+      "text": "Kontroll, påfyllning och läcksökning av AC i traktorer och arbetsmaskiner.",
+      "url": "/tjanster/"
+    },
+    {
+      "icon": "del",
+      "title": "Danfoil och reservdelar",
+      "text": "Auktoriserad återförsäljare av Danfoil med reservdelar i lager.",
+      "url": "/danfoil/"
+    }
+  ],
+  "aboutTitle": "Personlig service för lantbruket",
+  "aboutText": "Hos Dahlbergs Maskinservice pratar du direkt med den som gör jobbet. Vi vet att en maskin som står still mitt i säsongen kostar pengar, därför är vi snabba, raka och noggranna.",
+  "aboutPoints": [
+    "Du pratar direkt med Anders",
+    "Snabba besked när maskinen står still",
+    "Ärliga besked om tid och kostnad"
+  ],
+  "ctaTitle": "Behöver maskinen ses över?",
+  "ctaText": "Ring eller skicka en förfrågan, så återkommer vi med tid och besked."
+}

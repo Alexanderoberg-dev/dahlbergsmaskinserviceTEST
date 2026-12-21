@@ -1,0 +1,8 @@
+---
+permalink: /sokindex.json
+eleventyImport:
+  collections: ["all"]
+eleventyExcludeFromCollections: true
+---
+{#- Sökindex för sökrutan, byggs från alla sidor och nyheter (se filtret sokposter i eleventy.config.js). -#}
+{{ collections.all | sokposter(site) | dump | safe }}
