@@ -1,48 +1,6 @@
 {
   "intro": "Begagnade maskiner, redskap och delar som vi säljer just nu. Klicka på en annons för att se den på Blocket och kontakta oss där eller direkt på telefon.",
   "blocketProfil": "",
-  "annonser": [
-    {
-      "title": "Exempel: Danfoil 1200 l bogserad spruta",
-      "price": "85 000 kr",
-      "description": "Exempelannons. Välskött spruta, servad inför säsong. Byt ut eller ta bort i Pages CMS under Till salu.",
-      "url": "https://www.blocket.se/",
-      "sold": false,
-      "category": "Maskiner",
-      "images": [
-        "/bilder/uploads/annonser/exempel-spruta-1.jpg",
-        "/bilder/uploads/annonser/exempel-spruta-2.jpg",
-        "/bilder/uploads/annonser/exempel-spruta-3.jpg",
-        "/bilder/uploads/annonser/exempel-spruta-4.jpg"
-      ],
-      "imageAlt": ""
-    },
-    {
-      "title": "Exempel: Reservdelspaket munstycken",
-      "price": "1 200 kr",
-      "description": "Exempelannons. Byt ut eller ta bort i Pages CMS under Till salu.",
-      "url": "https://www.blocket.se/",
-      "sold": false,
-      "category": "Reservdelar",
-      "images": [
-        "/bilder/uploads/annonser/exempel-munstycken-1.jpg",
-        "/bilder/uploads/annonser/exempel-munstycken-2.jpg"
-      ],
-      "imageAlt": ""
-    },
-    {
-      "title": "Exempel: Slangvinda med 50 m slang",
-      "price": "4 500 kr",
-      "description": "Exempelannons som är såld. Sålda annonser visas med en etikett och utan länk.",
-      "url": "https://www.blocket.se/",
-      "sold": true,
-      "category": "Redskap",
-      "images": [
-        "/bilder/uploads/annonser/exempel-slangvinda-1.jpg"
-      ],
-      "imageAlt": ""
-    }
-  ],
   "kategorier": [
     "Maskiner",
     "Redskap",

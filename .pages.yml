@@ -14,9 +14,58 @@ content:
   # Sidorna (src/sidor) och startsidan (src/_data/startsida.json) redigeras inte i CMS:et,
   # bara av Alexander i koden.
 
-  # ---------- Till salu: annonser som länkar till Blocket ----------
-  - name: tillsalu
+  # ---------- Annonser: en JSON-fil per annons i content/annonser, nyast överst ----------
+  - name: annonser
     label: Annonser
+    type: collection
+    path: content/annonser
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view:
+      primary: title
+      fields: [title, category, price, sold, date]
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Rubrik, type: string, required: true }
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        description: Fylls i med dagens datum. Annonserna visas nyast först, både här och på hemsidan.
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Kategori
+        type: select
+        required: true
+        description: Besökarna kan filtrera annonserna på kategori. Behövs en ny kategori? Hör av dig till Alexander.
+        options:
+          values: [Maskiner, Redskap, Reservdelar, Övrigt]
+      - { name: price, label: Pris, type: string, description: "Skriv som det ska stå, t.ex. 85 000 kr" }
+      - { name: description, label: Beskrivning, type: text, description: Visas förkortad på kortet och i sin helhet när annonsen öppnas. }
+      - name: url
+        label: Länk till annonsen på Blocket
+        type: string
+        required: true
+        description: Öppna annonsen på blocket.se (eller Dela → Kopiera länk i appen) och klistra in adressen.
+      - name: images
+        label: Bilder
+        type: image
+        list: { max: 12 }
+        description: Lägg till en eller flera bilder (högst 12). Den första visas på kortet, alla visas när besökaren klickar på annonsen. Dra för att ändra ordning. Du måste ha rätt att publicera bilderna.
+        options:
+          media: annonser
+          maxsize: 8MB
+      - { name: imageAlt, label: Bildbeskrivning (alt-text), type: string, description: "Kort beskrivning av vad bilderna visar, t.ex. Danfoil-spruta bakifrån. Lämnas den tom används rubriken." }
+      - { name: sold, label: Såld, type: boolean, description: Visas med etiketten Såld och utan länk, sist på sidan. Ta bort annonsen när den inte längre behövs. }
+
+  # ---------- Till salu-sidan: text överst och länk till Blocket-profilen ----------
+  - name: tillsalu
+    label: Till salu-sidan
     type: file
     path: src/_data/tillsalu.json
     fields:
@@ -30,37 +79,6 @@ content:
         type: string
         list: true
         hidden: true
-      - name: annonser
-        label: Annonser
-        type: object
-        list: true
-        description: De tre översta visas även på startsidan. Sålda annonser hamnar sist.
-        fields:
-          - { name: title, label: Rubrik, type: string, required: true }
-          - name: category
-            label: Kategori
-            type: select
-            required: true
-            description: Besökarna kan filtrera annonserna på kategori. Behövs en ny kategori? Hör av dig till Alexander.
-            options:
-              values: [Maskiner, Redskap, Reservdelar, Övrigt]
-          - { name: price, label: Pris, type: string, description: "Skriv som det ska stå, t.ex. 85 000 kr" }
-          - { name: description, label: Beskrivning, type: text, description: Visas förkortad på kortet och i sin helhet när annonsen öppnas. }
-          - name: url
-            label: Länk till annonsen på Blocket
-            type: string
-            required: true
-            description: Öppna annonsen på blocket.se och kopiera adressen från webbläsaren.
-          - name: images
-            label: Bilder
-            type: image
-            list: { max: 12 }
-            description: Lägg till en eller flera bilder (högst 12). Den första visas på kortet, alla visas när besökaren klickar på annonsen. Dra för att ändra ordning. Du måste ha rätt att publicera bilderna.
-            options:
-              media: annonser
-              maxsize: 8MB
-          - { name: imageAlt, label: Bildbeskrivning (alt-text), type: string, description: "Kort beskrivning av vad bilderna visar, t.ex. Danfoil-spruta bakifrån. Lämnas den tom används rubriken." }
-          - { name: sold, label: Såld, type: boolean, description: Visas med etiketten Såld och utan länk. Ta bort annonsen när den inte längre behövs. }
 
   # ---------- Företagets uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
   - name: site

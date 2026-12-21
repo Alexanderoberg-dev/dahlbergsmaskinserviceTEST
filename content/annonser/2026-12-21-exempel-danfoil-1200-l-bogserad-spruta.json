@@ -1,0 +1,16 @@
+{
+  "title": "Exempel: Danfoil 1200 l bogserad spruta",
+  "date": "2026-12-21",
+  "price": "85 000 kr",
+  "description": "Exempelannons. Välskött spruta, servad inför säsong. Byt ut eller ta bort i Pages CMS under Till salu.",
+  "url": "https://www.blocket.se/",
+  "sold": false,
+  "category": "Maskiner",
+  "images": [
+    "/bilder/uploads/annonser/exempel-spruta-1.jpg",
+    "/bilder/uploads/annonser/exempel-spruta-2.jpg",
+    "/bilder/uploads/annonser/exempel-spruta-3.jpg",
+    "/bilder/uploads/annonser/exempel-spruta-4.jpg"
+  ],
+  "imageAlt": ""
+}

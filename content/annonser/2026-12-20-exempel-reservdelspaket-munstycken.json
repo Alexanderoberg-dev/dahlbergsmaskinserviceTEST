@@ -1,0 +1,14 @@
+{
+  "title": "Exempel: Reservdelspaket munstycken",
+  "date": "2026-12-20",
+  "price": "1 200 kr",
+  "description": "Exempelannons. Byt ut eller ta bort i Pages CMS under Till salu.",
+  "url": "https://www.blocket.se/",
+  "sold": false,
+  "category": "Reservdelar",
+  "images": [
+    "/bilder/uploads/annonser/exempel-munstycken-1.jpg",
+    "/bilder/uploads/annonser/exempel-munstycken-2.jpg"
+  ],
+  "imageAlt": ""
+}

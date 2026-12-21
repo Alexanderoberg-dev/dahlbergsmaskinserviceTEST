@@ -8,7 +8,7 @@ lead: Maskiner, redskap och delar som vi säljer just nu.
 permalink: /till-salu/
 ---
 {%- if tillsalu.intro %}<p class="lead-text">{{ tillsalu.intro }}</p>{% endif %}
-{%- set alla = tillsalu.annonser | tillSaluOrdning %}
+{%- set alla = annonser | tillSaluOrdning %}
 {%- if alla.length %}
 {%- set kats = alla | annonsKategorier(tillsalu.kategorier) %}
 {%- if kats.length > 1 %}
