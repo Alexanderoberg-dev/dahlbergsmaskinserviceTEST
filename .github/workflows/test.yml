@@ -38,7 +38,7 @@ jobs:
 
       - name: Kontrollera att viktiga sidor finns
         run: |
-          for f in index.html 404.html sitemap.xml robots.txt sokindex.json _headers kontakt/index.html nyheter/index.html dokument/index.html; do
+          for f in index.html 404.html sitemap.xml robots.txt sokindex.json _headers kontakt/index.html till-salu/index.html tjanster/index.html; do
             test -s "_site/$f" || { echo "::error::_site/$f saknas eller är tom"; exit 1; }
           done
           echo "Alla sidor byggdes."
