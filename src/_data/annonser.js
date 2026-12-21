@@ -1,14 +1,15 @@
 // Läser in annonserna i content/annonser/ (en JSON-fil per annons, skapas av Pages CMS).
-// Nyast först (fältet "date", sedan filnamnet). Sålda annonser sorteras sist i mallarna.
+// Nyast först (fältet "date" inkl. tidsstämpel, sedan filnamnet). Sålda annonser sorteras sist i mallarna.
 import fs from "node:fs";
 import path from "node:path";
 import { rensa } from "../../lib/rensa.js";
+import { sorteraAnnonser } from "../../lib/annonser.js";
 
 const MAPP = path.resolve("content/annonser");
 
 export default function () {
   if (!fs.existsSync(MAPP)) return [];
-  return fs
+  const lista = fs
     .readdirSync(MAPP)
     .filter((f) => f.toLowerCase().endsWith(".json"))
     .map((f) => {
@@ -19,6 +20,6 @@ export default function () {
         return null;
       }
     })
-    .filter((a) => a && a.title)
-    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")) || b.fil.localeCompare(a.fil));
+    .filter((a) => a && a.title);
+  return sorteraAnnonser(lista);
 }

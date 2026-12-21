@@ -32,12 +32,13 @@ content:
     fields:
       - { name: title, label: Rubrik, type: string, required: true }
       - name: date
-        label: Datum
+        label: Datum och tid
         type: date
         required: true
-        description: Fylls i med dagens datum. Annonserna visas nyast först, både här och på hemsidan.
+        description: Fylls i automatiskt med dagens datum och klockslag. Annonserna visas nyast först, både här och på hemsidan.
         options:
-          format: yyyy-MM-dd
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - name: category
         label: Kategori
         type: select
