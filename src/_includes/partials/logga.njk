@@ -1,2 +1,6 @@
+{%- if site.logo -%}
+{%- bild site.logo, site.name, "brand-logo", true -%}
+{%- else -%}
 <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M172.7 86.1 L191.5 90.2 L191.5 109.8 L172.7 113.9 L167.0 131.5 L179.8 145.8 L168.2 161.7 L150.7 153.9 L135.6 164.8 L137.6 184.0 L118.9 190.0 L109.3 173.4 L90.7 173.4 L81.1 190.0 L62.4 184.0 L64.4 164.8 L49.3 153.9 L31.8 161.7 L20.2 145.8 L33.0 131.5 L27.3 113.9 L8.5 109.8 L8.5 90.2 L27.3 86.1 L33.0 68.5 L20.2 54.2 L31.8 38.3 L49.3 46.1 L64.4 35.2 L62.4 16.0 L81.1 10.0 L90.7 26.6 L109.3 26.6 L118.9 10.0 L137.6 16.0 L135.6 35.2 L150.7 46.1 L168.2 38.3 L179.8 54.2 L167.0 68.5Z M134 100 a34 34 0 1 0 -68 0 a34 34 0 1 0 68 0Z"/></svg>
 <span class="brand-text"><span class="brand-name">{{ site.shortName }}</span><span class="brand-sub">{{ site.tagline }}</span></span>
+{%- endif -%}
