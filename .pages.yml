@@ -87,44 +87,8 @@ content:
         default: Dahlbergs Maskinservice
         description: Visas under nyheten ("Med vänliga hälsningar, …").
 
-  # ---------- Sidor: Markdown-filer i src/sidor, adress = filnamnet ----------
-  - name: sidor
-    label: Sidor
-    type: collection
-    path: src/sidor
-    format: yaml-frontmatter
-    filename: "{primary}.md"
-    exclude: [sidor.11tydata.js]
-    # Kunden kan redigera befintliga sidor men inte skapa, byta namn på eller ta bort sidor.
-    operations:
-      create: false
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields: [title]
-    fields:
-      - name: title
-        label: Sidans rubrik
-        type: string
-        required: true
-      - name: description
-        label: Beskrivning för sökmotorer
-        type: text
-        required: true
-        description: Cirka 150 tecken. Visas i Googles sökresultat och när sidan delas.
-      - name: eyebrow
-        label: Överrubrik (valfri)
-        type: string
-      - name: lead
-        label: Ingress (valfri)
-        type: text
-      - name: body
-        label: Innehåll
-        type: rich-text
-        description: Använd rubriknivå 2 och 3, sidans rubrik visas redan överst.
-        options:
-          media: bilder
+  # Sidorna (src/sidor) och startsidan (src/_data/startsida.json) redigeras inte i CMS:et,
+  # bara av Alexander i koden.
 
   # ---------- Dokument: PDF:er m.m. på sidan /dokument/ ----------
   - name: dokument
@@ -207,53 +171,6 @@ content:
               maxsize: 8MB
           - { name: imageAlt, label: Bildbeskrivning (alt-text), type: string, description: "Kort beskrivning av vad bilderna visar, t.ex. Danfoil-spruta bakifrån. Lämnas den tom används rubriken." }
           - { name: sold, label: Såld, type: boolean, description: Visas med etiketten Såld och utan länk. Ta bort annonsen när den inte längre behövs. }
-
-  # ---------- Startsidan ----------
-  - name: startsida
-    label: Startsida
-    type: file
-    path: src/_data/startsida.json
-    fields:
-      - { name: title, label: Rubrik i webbläsarfliken, type: string, required: true }
-      - { name: description, label: Beskrivning för sökmotorer (tom = företagets beskrivning), type: text }
-      - { name: heroEyebrow, label: Överrubrik, type: string }
-      - { name: heroTitle, label: Huvudrubrik, type: string, required: true }
-      - { name: heroTitleEmphasis, label: Framhävt ord i rubriken (kursivt), type: string }
-      - { name: heroLead, label: Ingress, type: text }
-      - { name: heroImage, label: Stor bild överst, type: image, options: { media: bilder } }
-      - { name: heroImageAlt, label: Bildbeskrivning (alt-text), type: string }
-      - name: primaryButton
-        label: Knapp 1
-        type: object
-        fields:
-          - { name: text, label: Text, type: string }
-          - { name: url, label: Länk, type: string }
-      - name: secondaryButton
-        label: Knapp 2
-        type: object
-        fields:
-          - { name: text, label: Text, type: string }
-          - { name: url, label: Länk, type: string }
-      - name: facts
-        label: Fakta i siffror
-        type: object
-        list: { max: 4 }
-        fields:
-          - { name: value, label: Värde, type: string }
-          - { name: label, label: Text, type: string }
-      - { name: quickLinksTitle, label: Rubrik för snabblänkar, type: string }
-      - name: quickLinks
-        label: Snabblänkar
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Rubrik, type: string }
-          - { name: text, label: Text, type: string }
-          - { name: url, label: Länk, type: string }
-      - { name: aboutTitle, label: Rubrik om företaget, type: string }
-      - { name: aboutText, label: Text om företaget, type: text }
-      - { name: aboutImage, label: Bild om företaget, type: image, options: { media: bilder } }
-      - { name: aboutImageAlt, label: Bildbeskrivning (alt-text), type: string }
 
   # ---------- Företagets uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
   - name: site
