@@ -1,0 +1,13 @@
+{
+  "title": "Traktor test annons!",
+  "date": "2026-12-21T21:56",
+  "category": "Maskiner",
+  "price": "1 500 000 kr",
+  "description": "Här är ett exempel på hur en annons skulle kunna se ut.",
+  "images": [
+    "/bilder/uploads/annonser/martin-derksen-ijkmgjfjfgy-unsplash.jpg",
+    "/bilder/uploads/annonser/julia-koblitz-spzze4tyxz0-unsplash.jpg",
+    "/bilder/uploads/annonser/ollie-mitchell-6nmrg-7hkyo-unsplash.jpg"
+  ],
+  "sold": false
+}
