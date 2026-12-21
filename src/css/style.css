@@ -707,8 +707,9 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.04; }
 .salu-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
 .section-alt .salu-card { background: var(--bg); }
 a.salu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: var(--ink); }
-.salu-media { position: relative; aspect-ratio: 4 / 3; background: var(--bg-2); }
-.salu-media img { width: 100%; height: 100%; object-fit: cover; }
+.salu-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-2); }
+/* Absolut placerad så att stående mobilfoton beskärs i stället för att sträcka ut kortet */
+.salu-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .salu-noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); }
 .salu-noimg svg { width: 48px; height: 48px; opacity: .5; }
 .salu-badge { position: absolute; top: .8rem; left: .8rem; background: var(--ink); color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 4px; }
@@ -744,7 +745,7 @@ html.vy-oppen { overflow: hidden; }
 .salu-dialog-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); max-height: calc(100dvh - 2rem); }
 .salu-gallery { background: #111316; display: flex; flex-direction: column; min-width: 0; }
 .salu-stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 320px; aspect-ratio: 4 / 3; touch-action: pan-y; user-select: none; }
-.salu-stage img { width: 100%; height: 100%; object-fit: contain; }
+.salu-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .utan-bild .salu-stage img { display: none; }
 .salu-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
 .salu-nav:hover { background: var(--accent); }
