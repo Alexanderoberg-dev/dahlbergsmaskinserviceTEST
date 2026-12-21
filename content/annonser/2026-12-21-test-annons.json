@@ -6,6 +6,8 @@
   "description": "Här säljs en fin traktor *TEST ANNONS* ",
   "url": "test",
   "images": [
+    "/bilder/uploads/annonser/martin-derksen-ijkmgjfjfgy-unsplash.jpg",
+    "/bilder/uploads/annonser/ollie-mitchell-6nmrg-7hkyo-unsplash.jpg",
     "/bilder/uploads/annonser/julia-koblitz-spzze4tyxz0-unsplash.jpg"
   ],
   "sold": false
