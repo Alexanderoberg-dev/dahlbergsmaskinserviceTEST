@@ -290,10 +290,10 @@
   }
 
   // Till salu: filtrera annonser på kategori (utan JS visas alla)
-  const adFilter = $("[data-ad-filter]");
+  const adFilter = $("[data-salu-filter]");
   if (adFilter) {
     adFilter.hidden = false;
-    const kort = $$("[data-ad-grid] .ad-card");
+    const kort = $$("[data-salu-grid] .salu-card");
     adFilter.addEventListener("click", (e) => {
       const knapp = e.target.closest("button[data-kat]");
       if (!knapp) return;

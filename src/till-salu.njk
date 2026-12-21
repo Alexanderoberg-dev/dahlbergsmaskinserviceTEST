@@ -12,14 +12,14 @@ permalink: /till-salu/
 {%- if alla.length %}
 {%- set kats = alla | annonsKategorier(tillsalu.kategorier) %}
 {%- if kats.length > 1 %}
-<div class="ad-filter" role="group" aria-label="Filtrera annonser" data-ad-filter hidden>
+<div class="salu-filter" role="group" aria-label="Filtrera annonser" data-salu-filter hidden>
   <button type="button" class="chip" aria-pressed="true" data-kat="">Alla <span>{{ alla.length }}</span></button>
   {%- for k in kats %}
   <button type="button" class="chip" aria-pressed="false" data-kat="{{ k.namn }}">{{ k.namn }} <span>{{ k.antal }}</span></button>
   {%- endfor %}
 </div>
 {%- endif %}
-<div class="ad-grid" data-ad-grid>
+<div class="salu-grid" data-salu-grid>
   {%- for a in alla %}
   {%- set nr = loop.index0 %}
   {% include "partials/annonskort.njk" %}
@@ -32,5 +32,5 @@ permalink: /till-salu/
 {%- endif %}
 {%- set profil = tillsalu.blocketProfil | sakerLank %}
 {%- if profil %}
-<p class="ad-more"><a class="btn btn-dark" href="{{ profil }}" target="_blank" rel="noopener nofollow">Alla våra annonser på Blocket</a></p>
+<p class="salu-more"><a class="btn btn-dark" href="{{ profil }}" target="_blank" rel="noopener nofollow">Alla våra annonser på Blocket</a></p>
 {%- endif %}

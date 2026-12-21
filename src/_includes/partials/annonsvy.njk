@@ -1,25 +1,25 @@
 {#- Förstoringsvy för annonser med bildspel. Kräver variabeln annonser (samma lista och ordning som korten).
     Fylls och styrs av src/js/main.js. Data ligger som JSON (körs aldrig som skript, så CSP påverkas inte). -#}
 <script type="application/json" id="annonsdata">{{ annonser | annonsJson | safe }}</script>
-<dialog class="ad-dialog" id="annonsvy" aria-labelledby="annonsvy-titel">
-  <div class="ad-dialog-inner">
-    <div class="ad-gallery">
-      <div class="ad-stage" data-stage>
+<dialog class="salu-dialog" id="annonsvy" aria-labelledby="annonsvy-titel">
+  <div class="salu-dialog-inner">
+    <div class="salu-gallery">
+      <div class="salu-stage" data-stage>
         <img data-bild alt="">
-        <button type="button" class="ad-nav prev" data-prev aria-label="Föregående bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="ad-nav next" data-next aria-label="Nästa bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        <span class="ad-counter" data-raknare aria-live="polite"></span>
+        <button type="button" class="salu-nav prev" data-prev aria-label="Föregående bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="salu-nav next" data-next aria-label="Nästa bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <span class="salu-counter" data-raknare aria-live="polite"></span>
       </div>
-      <div class="ad-thumbs" data-tummar></div>
+      <div class="salu-thumbs" data-tummar></div>
     </div>
-    <div class="ad-info">
-      <span class="ad-cat" data-kat></span>
+    <div class="salu-info">
+      <span class="salu-cat" data-kat></span>
       <h2 id="annonsvy-titel" data-titel></h2>
-      <strong class="ad-price" data-pris></strong>
+      <strong class="salu-price" data-pris></strong>
       <p data-text></p>
       <a class="btn btn-primary" data-blocket href="#" target="_blank" rel="noopener nofollow">Se annonsen på Blocket <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a class="btn btn-outline" href="tel:{{ site.phone | replace(' ', '') }}">Ring {{ site.phone }}</a>
     </div>
-    <button type="button" class="ad-close" data-stang aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="salu-close" data-stang aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </dialog>
