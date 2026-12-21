@@ -48,10 +48,9 @@ content:
       - { name: price, label: Pris, type: string, description: "Skriv som det ska stå, t.ex. 85 000 kr" }
       - { name: description, label: Beskrivning, type: text, description: Visas förkortad på kortet och i sin helhet när annonsen öppnas. }
       - name: url
-        label: Länk till annonsen på Blocket
+        label: Länk till annonsen på Blocket (valfri)
         type: string
-        required: true
-        description: Öppna annonsen på blocket.se (eller Dela → Kopiera länk i appen) och klistra in adressen.
+        description: Finns annonsen på Blocket? Öppna den på blocket.se (eller Dela → Kopiera länk i appen) och klistra in adressen. Utan länk visas annonsen bara här på hemsidan.
       - name: images
         label: Bilder
         type: image
