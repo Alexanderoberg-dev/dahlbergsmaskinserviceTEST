@@ -4,6 +4,9 @@ import { bildMatt } from "./lib/bilder.js";
 import { saneraHtml, tillText } from "./lib/sanera.js";
 import { rensa, enRad } from "./lib/rensa.js";
 import { dokumentGrupper } from "./lib/dokument.js";
+import { forminskaAnnonsbilder, smaVersioner, smaMatt, forminskadeOriginal } from "./lib/forminska.js";
+import fs from "node:fs";
+import path from "node:path";
 
 const MANADER = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 
@@ -21,6 +24,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("json", (innehall) => rensa(JSON.parse(innehall)));
 
   // Filer som kopieras som de är
+  // Annonsbilderna förminskas före varje bygge (lib/forminska.js) …
+  eleventyConfig.on("eleventy.before", async ({ directories }) => {
+    await forminskaAnnonsbilder(directories?.output || "_site");
+  });
+  // … och originalen (ofta flera MB, med mobilens GPS-position) publiceras inte.
+  eleventyConfig.on("eleventy.after", ({ directories }) => {
+    const ut = directories?.output || "_site";
+    for (const src of forminskadeOriginal()) fs.rmSync(path.join(ut, src), { force: true });
+  });
+
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/fonts");
@@ -90,11 +103,15 @@ export default function (eleventyConfig) {
     return ordnade.map((namn) => ({ namn, antal: antal.get(namn) }));
   });
 
-  // Till salu: annonsens bilder ({ src, width, height }). Stöder även det äldre fältet "image".
+  // Till salu: annonsens bilder ({ src, width, height, liten, kort }). src är 1600 px-versionen, liten och kort
+  // 800 px-versionen (lib/forminska.js); saknas de används originalet. Stöder även det äldre fältet "image".
   const annonsBilder = (a) =>
     [...(Array.isArray(a?.images) ? a.images : []), a?.image]
       .filter((src) => typeof src === "string" && src.trim())
-      .map((src) => ({ src, ...(bildMatt(src) || {}) }));
+      .map((src) => {
+        const v = smaVersioner(src);
+        return v ? { ...v.stor, liten: v.liten.src, kort: v.liten.src } : { src, kort: src, ...(bildMatt(src) || {}) };
+      });
   eleventyConfig.addFilter("annonsBilder", annonsBilder);
 
   // Till salu: allt som förstoringsvyn behöver, som JSON (säker att lägga i <script type="application/json">)
@@ -174,7 +191,7 @@ export default function (eleventyConfig) {
   // Ger alltid width/height (om bilden finns) och loading="lazy" om inte eager = true.
   eleventyConfig.addShortcode("bild", (src, alt = "", klass = "", eager = false) => {
     if (!src) return "";
-    const dim = bildMatt(src);
+    const dim = bildMatt(src) || smaMatt(src);
     const attr = [
       `src="${esc(src)}"`,
       `alt="${esc(alt)}"`,

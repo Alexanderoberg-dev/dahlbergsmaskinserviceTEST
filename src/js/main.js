@@ -345,7 +345,7 @@
           t.type = "button";
           t.setAttribute("aria-label", `Visa bild ${n + 1}`);
           const img = document.createElement("img");
-          img.src = b.src; img.alt = ""; img.loading = "lazy";
+          img.src = b.liten || b.src; img.alt = ""; img.loading = "lazy";
           t.appendChild(img);
           t.addEventListener("click", () => visa(n));
           tummar.appendChild(t);

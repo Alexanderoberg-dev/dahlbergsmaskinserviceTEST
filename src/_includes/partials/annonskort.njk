@@ -6,7 +6,7 @@
 {%- set tagg = "div" if a.sold else "a" -%}
 <{{ tagg }} id="annons-{{ nr }}" class="salu-card reveal{% if a.sold %} is-sold{% endif %}"{% if a.category %} data-kategori="{{ a.category }}"{% endif %}{% if tagg == "a" %}{% if lank %} href="{{ lank }}" target="_blank" rel="noopener nofollow"{% else %} href="/till-salu/#annons-{{ nr }}"{% endif %} data-annons="{{ nr }}"{% endif %}>
   <div class="salu-media">
-    {%- if bilder.length %}{% bild bilder[0].src, (a.imageAlt or a.title) %}{% else %}<span class="salu-noimg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span>{% endif %}
+    {%- if bilder.length %}{% bild bilder[0].kort, (a.imageAlt or a.title) %}{% else %}<span class="salu-noimg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span>{% endif %}
     {%- if a.sold %}<span class="salu-badge">Såld</span>{% endif %}
     {%- if bilder.length > 1 and not a.sold %}<span class="salu-count"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>{{ bilder.length }} bilder</span>{% endif %}
   </div>
