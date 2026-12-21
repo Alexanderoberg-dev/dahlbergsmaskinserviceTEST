@@ -11,8 +11,8 @@ media:
     rename: safe
 
 content:
-  # Sidorna (src/sidor) och startsidan (src/_data/startsida.json) redigeras inte i CMS:et,
-  # bara av Alexander i koden.
+  # Sidorna (src/sidor), startsidan (src/_data/startsida.json) och Till salu-sidans
+  # intro/inställningar (src/_data/tillsalu.json) redigeras inte i CMS:et, bara av Alexander i koden.
 
   # ---------- Annonser: en JSON-fil per annons i content/annonser, nyast överst ----------
   - name: annonser
@@ -62,23 +62,6 @@ content:
           multiple: { max: 12 }
       - { name: imageAlt, label: Bildbeskrivning (alt-text), type: string, description: "Kort beskrivning av vad bilderna visar, t.ex. Danfoil-spruta bakifrån. Lämnas den tom används rubriken." }
       - { name: sold, label: Såld, type: boolean, description: Visas med etiketten Såld och utan länk, sist på sidan. Ta bort annonsen när den inte längre behövs. }
-
-  # ---------- Till salu-sidan: text överst och länk till Blocket-profilen ----------
-  - name: tillsalu
-    label: Till salu-sidan
-    type: file
-    path: src/_data/tillsalu.json
-    fields:
-      - { name: intro, label: Text överst på sidan, type: text }
-      - name: blocketProfil
-        label: Länk till er butik/profil på Blocket (valfri)
-        type: string
-        description: Visas som knappen "Alla våra annonser på Blocket" längst ner på sidan.
-      - name: kategorier
-        label: Kategoriernas ordning på sidan
-        type: string
-        list: true
-        hidden: true
 
   # ---------- Företagets uppgifter (används i sidhuvud, sidfot, SEO och JSON-LD) ----------
   - name: site
