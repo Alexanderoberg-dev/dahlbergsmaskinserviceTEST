@@ -3,18 +3,6 @@
 # bygger och publicerar sidan automatiskt efter någon minut.
 
 media:
-  - name: nyheter
-    label: Bilder till nyheter
-    input: src/bilder/uploads/nyheter
-    output: /bilder/uploads/nyheter
-    extensions: [jpg, jpeg, png, webp]
-    rename: safe
-  - name: dokument
-    label: Dokument
-    input: src/dokument
-    output: /dokument
-    extensions: [pdf, doc, docx, xls, xlsx, ppt, pptx, odt, ods]
-    rename: safe
   - name: annonser
     label: Bilder till annonser
     input: src/bilder/uploads/annonser
@@ -29,100 +17,8 @@ media:
     rename: safe
 
 content:
-  # ---------- Nyheter: en JSON-fil per nyhet, varje nyhet får en egen sida ----------
-  - name: nyheter
-    label: Nyheter
-    type: collection
-    path: content/nyheter
-    format: json
-    # Filnamnet bestämmer nyhetens adress: 2026-03-12-varen-ar-har.json → /nyheter/varen-ar-har/
-    filename: "{date}-{primary}.json"
-    view:
-      primary: title
-      fields: [title, date]
-      sort: [date, title]
-      search: [title]
-      default:
-        sort: date
-        order: desc
-    fields:
-      - name: title
-        label: Rubrik
-        type: string
-        required: true
-      - name: date
-        label: Datum
-        type: date
-        required: true
-        description: Nyheterna visas efter datum, nyast först.
-        options:
-          format: yyyy-MM-dd
-      - name: image
-        label: Bild (valfri)
-        type: image
-        description: Visas överst i nyheten och när nyheten delas i sociala medier. Du måste ha rätt att publicera bilden.
-        options:
-          media: nyheter
-          maxsize: 5MB
-      - name: imageAlt
-        label: Bildbeskrivning (alt-text)
-        type: string
-        description: Kort beskrivning av vad bilden visar, för den som inte kan se den. Till exempel "Gården med nya cykelställ".
-      - name: excerpt
-        label: Ingress
-        type: text
-        description: En eller två meningar som visas i nyhetslistan och i sökmotorer. Lämnas den tom används början av texten.
-      - name: body
-        label: Text
-        type: rich-text
-        required: true
-        description: Börja inte med en rubrik i största storleken, nyhetens rubrik visas redan överst.
-        options:
-          format: html
-          media: nyheter
-          maxsize: 2MB
-      - name: author
-        label: Avsändare
-        type: string
-        default: Dahlbergs Maskinservice
-        description: Visas under nyheten ("Med vänliga hälsningar, …").
-
   # Sidorna (src/sidor) och startsidan (src/_data/startsida.json) redigeras inte i CMS:et,
   # bara av Alexander i koden.
-
-  # ---------- Dokument: PDF:er m.m. på sidan /dokument/ ----------
-  - name: dokument
-    label: Dokument
-    type: file
-    path: src/_data/dokument.json
-    fields:
-      - { name: intro, label: Text överst på sidan, type: text }
-      - name: dokument
-        label: Dokument
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Namn, type: string, required: true }
-          - { name: description, label: Kort beskrivning (valfri), type: string }
-          - name: category
-            label: Kategori
-            type: select
-            required: true
-            options:
-              values: [Stadgar och regler, Årsredovisningar, Blanketter, Övrigt]
-          - name: file
-            label: Fil
-            type: file
-            required: true
-            description: PDF eller Office-fil. Ladda upp en ny eller välj en som redan finns.
-            options:
-              media: dokument
-              maxsize: 20MB
-      - name: kategorier
-        label: Kategoriernas ordning på sidan
-        type: string
-        list: true
-        hidden: true
 
   # ---------- Till salu: annonser som länkar till Blocket ----------
   - name: tillsalu

@@ -58,7 +58,7 @@
     const q = norm(input.value.trim());
     active = -1;
     if (!q) {
-      results.innerHTML = '<li class="search-empty">Skriv för att söka bland sidor och nyheter.</li>';
+      results.innerHTML = '<li class="search-empty">Skriv för att söka på webbplatsen.</li>';
       return;
     }
     const poster = await loadIndex();

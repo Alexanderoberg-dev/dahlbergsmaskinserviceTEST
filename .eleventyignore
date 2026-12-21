@@ -1,0 +1,4 @@
+# Dokumentsidan från mallen används inte för den här kunden.
+src/dokument.njk
+# Nyhetssidorna från mallen används inte heller.
+src/nyheter/**
